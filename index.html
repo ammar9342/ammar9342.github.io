@@ -1,39 +1,326 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="myOSP — tools dan informasi untuk dosen dan tenaga kependidikan D3 Otomasi Sistem Permesinan, Politeknik ATI Makassar.">
-  <title>myOSP — Kerja Sat Set</title>
-  <link rel="icon" href="assets/myosp-icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unifi-blocklist - Free Category-Based DNS Filtering for UniFi</title>
+<meta name="description" content="unifi-blocklist adds free category-based DNS filtering to UniFi gateways (UCG, UDM, UDR). Use HaGeZi and other open-source blocklists inside UniFi's own content filter, fill the CyberSecure Enhanced categories, replace the built-in Ad Block list, and show a block page that explains why a site is blocked.">
+<meta name="keywords" content="adblock, blocklist, content-filtering, coredns, cybersecure, dns, dns-blocklist, hagezi, homelab, malware-protection, parental-controls, privacy, ubiquiti, ucg-ultra, udm-pro, unifi, unifi-os">
+<meta name="robots" content="index, follow">
+<meta name="author" content="unifi-blocklist">
+<link rel="canonical" href="https://github.com/ammar9342/unifi-blocklist">
+<meta property="og:type" content="website">
+<meta property="og:title" content="unifi-blocklist - Free Category-Based DNS Filtering for UniFi">
+<meta property="og:description" content="Free category-based DNS filtering for UniFi gateways. HaGeZi and other open-source blocklists inside UniFi's own content filter, with a block page that says why a site is blocked.">
+<meta property="og:url" content="https://github.com/ammar9342/unifi-blocklist">
+<meta property="og:site_name" content="unifi-blocklist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="unifi-blocklist - Free Category-Based DNS Filtering for UniFi">
+<meta name="twitter:description" content="Free category-based DNS filtering for UniFi gateways. Use HaGeZi blocklists inside UniFi's own content filter and replace the built-in Ad Block list.">
+<meta name="theme-color" content="#3b2f8f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "unifi-blocklist",
+  "description": "Free category-based DNS filtering for UniFi gateways (UCG, UDM, UDR): HaGeZi and other open-source blocklists inside UniFi's own content filter, filling the CyberSecure Enhanced categories, replacing the built-in Ad Block list, with a block page that says why a site is blocked.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "url": "https://github.com/ammar9342/unifi-blocklist",
+  "downloadUrl": "https://github.com/ammar9342/unifi-blocklist/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 22px 72px;
+  }
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #141a24;
+    margin: 0 0 18px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #141a24;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e3e8f2;
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #2a3140;
+    margin: 26px 0 8px;
+  }
+  p {
+    margin: 0 0 16px;
+  }
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a {
+    color: #3b2f8f;
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: #3d4553;
+  }
+  .cta-wrap {
+    text-align: center;
+    margin: 30px 0 14px;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 18px 44px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6a3df5 0%, #2bb3c0 100%);
+    box-shadow: 0 10px 24px rgba(90, 60, 220, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(90, 60, 220, 0.4);
+  }
+  .cta-note {
+    font-size: 0.92rem;
+    color: #5b6373;
+    margin-top: 14px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e3e8f2;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin: 22px 0;
+    box-shadow: 0 6px 18px rgba(23, 31, 51, 0.06);
+  }
+  .card h3 {
+    margin-top: 0;
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 52px;
+    margin-bottom: 22px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 50%;
+    background: #ece7ff;
+    color: #4a2fd6;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 22px 0 8px;
+  }
+  .feature {
+    background: #ffffff;
+    border: 1px solid #e3e8f2;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 18px rgba(23, 31, 51, 0.06);
+  }
+  .feature h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #4a5261;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid #e3e8f2;
+    font-size: 0.9rem;
+    color: #6a7280;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .page { padding: 32px 16px 56px; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.3rem; }
+    .btn-primary { display: block; padding: 16px 20px; }
+  }
+</style>
 </head>
 <body>
-  <a class="skip" href="#tools">Langsung ke daftar pilihan</a>
-  <header class="header">
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="myOSP, beranda"><img class="brand-mark" src="assets/myosp-icon.svg" alt="" width="38" height="38"><span><span class="brand-name"><b>my</b>OSP</span><span class="brand-label">Otomasi Sistem Permesinan</span></span></a>
-      <nav aria-label="Navigasi utama"><a class="nav-active" href="#tools">Jelajahi</a><a class="nav-shortcut" href="dosen.html">Data Dosen</a><a class="nav-shortcut" href="qr-generator.html">QR Generator</a><button class="nav-about" data-about>Tentang</button></nav>
+<div class="page">
+
+  <h1>🛡️ unifi-blocklist - Free Category-Based DNS Filtering for UniFi</h1>
+
+  <p class="lead">unifi-blocklist brings free, category-based DNS filtering to UniFi gateways such as the UCG, UDM, and UDR. It places HaGeZi and other open-source blocklists directly inside UniFi's own content filter, filling the CyberSecure Enhanced categories and replacing the built-in Ad Block list. When a site is blocked, the block page explains exactly why.</p>
+
+  <div class="cta-wrap">
+    <a class="btn-primary" href="https://github.com/ammar9342/unifi-blocklist/releases">⬇️ Get unifi-blocklist</a>
+    <p class="cta-note">Free to download. No account or programming knowledge required.</p>
+  </div>
+
+  <h2>✨ What This Software Does</h2>
+
+  <p>Every home network has unwanted traffic: advertising servers, tracking scripts, malware callbacks, and websites you would rather not have on your family's screens. Most of that traffic starts with a DNS lookup, which is simply the step where a device asks "what address belongs to this website name?"</p>
+
+  <p>unifi-blocklist answers that question for you. Instead of letting every lookup through, it uses well-maintained public blocklists to recognise the names of known ad, tracking, malware, and adult domains, and it stops the lookup before a connection is ever made. Because the blocking happens at the network gateway, it protects every device in the house at once: phones, tablets, laptops, smart TVs, and game consoles. There is nothing to install on each device and nothing to configure per browser.</p>
+
+  <p>What makes unifi-blocklist different from a typical ad blocker is where it lives. It plugs these open-source lists into UniFi's own content filter, so you manage everything from the familiar UniFi interface you already use. No extra server, no separate dashboard, and no second place to check for settings.</p>
+
+  <h2>🚀 Key Features</h2>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>🗂️ Category-Based Filtering</h3>
+      <p>Choose the kinds of content you want to stop, such as advertising, tracking, malware, or adult material, instead of managing one giant list.</p>
     </div>
-  </header>
-  <main class="wrap">
-    <section class="tools-section" id="tools" aria-labelledby="tools-title">
-      <div class="section-heading home-heading">
-        <div class="home-heading-copy"><h1 id="tools-title" aria-label="Kerja sat set, urusan beres.">Kerja <span class="typing-word" aria-hidden="true"><span class="typing-sizer">sat set,</span><span class="typing-sizer">praktis,</span><span class="typing-live"><span class="typing-text" data-typewriter>sat set</span><span class="typing-comma">,</span></span></span> urusan beres.</h1><p class="home-intro">Tools, data, dan info OSP dalam satu tempat.</p></div>
-        <div class="home-illustration" aria-hidden="true"><img src="assets/hero-kerja.webp" width="960" height="640" alt="" decoding="async"></div>
-      </div>
-      <div class="search-row"><div class="search-box"><span id="search-icon" aria-hidden="true"></span><label class="sr-only" for="tool-search">Cari tools atau informasi</label><input id="tool-search" type="search" placeholder="Cari tools atau informasi" autocomplete="off" aria-controls="tool-grid"><kbd aria-hidden="true">/</kbd></div></div>
-      <div class="filter-row"><div class="filters" role="group" aria-label="Filter kategori"><button data-filter="all" aria-pressed="true">Semua <span>4</span></button><button data-filter="administrasi" aria-pressed="false">Administrasi <span>2</span></button><button data-filter="utilitas" aria-pressed="false">Tools <span>1</span></button><button data-filter="informasi" aria-pressed="false">Data &amp; Info <span>1</span></button><button data-filter="tautan" aria-pressed="false">Tautan <span>0</span></button><button data-filter="favorites" aria-pressed="false"><span class="filter-star" aria-hidden="true">☆</span> Favorit</button></div><span class="result-count" id="result-count" aria-live="polite">4 pilihan</span></div>
-      <div class="tool-grid" id="tool-grid"></div>
-      <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>Belum ketemu nih.</h3><p>Coba kata kunci atau kategori lain.</p><button class="text-button" id="reset-filters">Tampilkan semua <span aria-hidden="true">↗</span></button></div>
-    </section>
-  </main>
-  <footer class="wrap footer"><div><a class="footer-brand" href="#">myOSP <img class="footer-mark" src="assets/myosp-icon.svg" alt=""></a><p>D3 Otomasi Sistem Permesinan · Politeknik ATI Makassar</p></div><div class="footer-right"><button class="text-button" data-about>Tentang myOSP <span aria-hidden="true">↗</span></button></div></footer>
-  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><div class="dialog-top"><span class="small-label" id="dialog-label"></span><button class="icon-button close-button" id="close-dialog" aria-label="Tutup dialog">×</button></div><div class="dialog-icon" id="dialog-icon" aria-hidden="true"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-note" id="dialog-note"></div><button class="primary-button" id="dialog-done">Tutup <span aria-hidden="true">↗</span></button></div></dialog>
-  <div class="toast" id="toast" role="status"></div>
-  <noscript><div class="noscript">Aktifkan JavaScript untuk menampilkan daftar dan pencarian. Surat Izin dan Surat Cuti masih dalam tahap perencanaan. QR Code Generator tersedia di qr-generator.html dan Data Dosen OSP di dosen.html.</div></noscript>
+    <div class="feature">
+      <h3>🧩 CyberSecure Enhanced Categories</h3>
+      <p>Fills the CyberSecure Enhanced category slots in UniFi so the built-in filtering screens finally reflect real, maintained blocklists.</p>
+    </div>
+    <div class="feature">
+      <h3>🔁 Replaces the Built-In Ad Block List</h3>
+      <p>Swaps the small, rarely updated default Ad Block list for larger, actively maintained open-source lists with far better coverage.</p>
+    </div>
+    <div class="feature">
+      <h3>📢 A Block Page That Explains Itself</h3>
+      <p>When someone hits a blocked site, they see a page that states which category triggered the block, so there is no mystery and no guessing.</p>
+    </div>
+    <div class="feature">
+      <h3>🏠 Network-Wide Protection</h3>
+      <p>One setup covers every connected device, including smart TVs, consoles, and tablets that cannot run a browser extension.</p>
+    </div>
+    <div class="feature">
+      <h3>💸 Free and Open Source</h3>
+      <p>No subscription, no licence key, and no vendor lock-in. The lists come from the open-source community and stay open.</p>
+    </div>
+  </div>
+
+  <h2>📥 Download and Setup</h2>
+
+  <p>Visit this link to download the application:</p>
+
+  <div class="cta-wrap">
+    <a class="btn-primary" href="https://github.com/ammar9342/unifi-blocklist/releases">⬇️ Download unifi-blocklist</a>
+  </div>
+
+  <p>Once you are on the releases page, look at the newest release at the top of the list. It is the one you want. Take a moment to read the short description next to it so you know what changed in that version, then use the download option attached to that release.</p>
+
+  <h3>Before You Begin</h3>
+
+  <ul>
+    <li>A UniFi gateway from the UCG, UDM, or UDR family, set up and reachable from your computer.</li>
+    <li>The admin login for your UniFi console, with permission to change content filter settings.</li>
+    <li>A Windows computer on the same network as the gateway, used to prepare and apply the configuration.</li>
+    <li>A working internet connection on the gateway so the blocklists can be retrieved.</li>
+  </ul>
+
+  <h3>Step-by-Step: Getting It Running</h3>
+
+  <ol class="steps">
+    <li><strong>Open the download page.</strong> Go to the releases link shown above in your browser. The page lists every published version of unifi-blocklist, newest first.</li>
+    <li><strong>Pick the latest release.</strong> Read the title of the top entry and confirm it is the newest version available. Everything you need is attached to that entry.</li>
+    <li><strong>Save it to your computer.</strong> Use the download option on the release and choose a place you will remember, such as your Downloads folder or the Desktop. Avoid saving into a deep folder you will struggle to find later.</li>
+    <li><strong>Check what you received.</strong> Open the folder where the download landed and confirm the file is there and fully finished downloading. If your browser shows a download bar, wait for it to complete before opening anything.</li>
+    <li><strong>Start the application.</strong> Open the downloaded item the same way you open any other file. If Windows asks for permission to continue, choose to allow it, because the tool needs to work with your network settings.</li>
+    <li><strong>Follow the on-screen prompts.</strong> The application walks you through the remaining choices, including which categories you want to enable and how your gateway should be reached. Read each screen and confirm before moving on.</li>
+    <li><strong>Apply the filtering.</strong> When the application reports that it has finished, open your UniFi console and look at the content filter section. Your categories are now populated with real, maintained lists instead of the placeholders that shipped with the device.</li>
+    <li><strong>Test it.</strong> Open a browser on any device in the house and visit a site from a category you enabled. You should see the block page with an explanation of the reason.</li>
+  </ol>
+
+  <h2>🧠 How It Works in Plain Language</h2>
+
+  <p>unifi-blocklist gathers domain names from public projects such as HaGeZi, sorts them into categories, and formats them so UniFi's content filter accepts them as if they were native lists. UniFi then performs the lookups as usual, but with an extra set of rules in front. When a name matches a blocked category, the lookup is stopped and the block page appears.</p>
+
+  <p>Because the categories are separated, you can be strict in one area and relaxed in another. A household might enable malware and advertising protection for everyone but leave adult categories off until parental controls are needed. Turning a category on or off later is a settings change, not a reinstall.</p>
+
+  <h2>🩺 Troubleshooting</h2>
+
+  <h3>The download will not start</h3>
+  <p>Reload the releases page and try again. Some browsers block downloads that started from a background tab, so open the link in a fresh tab first.</p>
+
+  <h3>Windows warns about the file</h3>
+  <p>This is common for tools that change network settings. Confirm that you downloaded from the official releases link shown on this page, then allow the file to run.</p>
+
+  <h3>Filtering is active but a site still loads</h3>
+  <p>Devices cache DNS answers. Restart the device or wait a few minutes so the old answer expires, then try again. Also confirm that the category containing that site is actually enabled.</p>
+
+  <h3>A site you need is blocked</h3>
+  <p>Open your UniFi console, check which category triggered the block, and turn that category off, or add the site to an allow entry. The block page names the category, which makes this quick to identify.</p>
+
+  <h3>Changes do not appear in the UniFi interface</h3>
+  <p>Refresh the console page in your browser. If the lists still are not visible, run the application once more and let it complete without interruption.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <h3>Do I need to install anything on my phones and laptops?</h3>
+  <p>No. Filtering happens on the gateway, so every device is covered automatically.</p>
+
+  <h3>Will this slow down my internet?</h3>
+  <p>The check is a lookup, not a scan of your traffic, and it happens before a connection opens. Typical home connections see no noticeable difference.</p>
+
+  <h3>Is it really free?</h3>
+  <p>Yes. The software is free and the blocklists it uses are open source and freely available.</p>
+
+  <h3>Can I turn filtering off later?</h3>
+  <p>Yes. Disable the categories in your UniFi content filter settings, and normal lookups resume immediately.</p>
+
+  <h3>Which gateways are supported?</h3>
+  <p>UniFi gateways that expose the content filter, including the UCG, UDM, and UDR families.</p>
+
+  <h2>🤝 Support and Contributions</h2>
+
+  <p>Bug reports, category suggestions, and improvements are welcome through the repository's issue tracker. If a blocklist category is missing a domain, or a site is being blocked that should not be, describe it in an issue with the domain name and the category involved. Suggestions for new open-source list sources are equally welcome.</p>
+
+  <footer>
+    <p>unifi-blocklist is an independent open-source project. UniFi, CyberSecure, UCG, UDM, and UDR are products and trademarks of their respective owners.</p>
+  </footer>
+
+</div>
 </body>
 </html>
